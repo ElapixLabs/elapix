@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy & Prompt Security · Elapix</title>
+  <meta name="description" content="Ephemeral prompt handling, Challenger blindness, AES-256-GCM encryption, and instant run deletion." />
+  <meta name="theme-color" content="#04060d" />
+  <link rel="canonical" href="https://elapix.fun/privacy" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Elapix" />
+  <meta property="og:title" content="Privacy & Prompt Security · Elapix" />
+  <meta property="og:description" content="Ephemeral prompt handling, Challenger blindness, AES-256-GCM encryption, and instant run deletion." />
+  <meta property="og:url" content="https://elapix.fun/privacy" />
+  <meta property="og:image" content="https://elapix.fun/assets/brand/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@elapixlabs" />
+  <meta name="twitter:title" content="Privacy & Prompt Security · Elapix" />
+  <meta name="twitter:description" content="Ephemeral prompt handling, Challenger blindness, AES-256-GCM encryption, and instant run deletion." />
+  <meta name="twitter:image" content="https://elapix.fun/assets/brand/og.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/elapix.css" />
+</head>
+<body data-page="privacy">
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-link" href="/" aria-label="Elapix Home">
+        <img class="brand-mark" src="/assets/brand/mark.svg" alt="" width="30" height="30" />
+        <span>Elapix</span>
+        <span class="brand-network-pill">Solana</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/">Overview</a>
+          <a class="nav-link" href="/arena">Arena</a>
+          <a class="nav-link" href="/protocol">Protocol</a>
+          <a class="nav-link" href="/token">Access</a>
+          <a class="nav-link" href="/docs">Docs</a>
+          <a class="nav-link" href="/privacy" aria-current="page">Privacy</a>
+      </nav>
+      <div class="nav-status-cluster">
+        <div class="chain-pill" title="Live Solana Mainnet-Beta Telemetry">
+          <span id="nav-chain-dot" class="status-dot"></span>
+          <span id="nav-chain-label">Solana Mainnet</span>
+        </div>
+        
+        <a class="btn btn-primary btn-sm" href="/arena">Enter Arena</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Zero-Secret Operator Hygiene</div>
+      <h1 class="display-h2">Privacy &amp; Custom Prompt Handling</h1>
+      <p class="lead">
+        Trading strategies and system prompts are sensitive intellectual property. Elapix enforces strict isolation, encryption, and operator-controlled deletion.
+      </p>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3 class="card-title">Ephemeral by Default</h3>
+          <p class="card-copy">When you submit a custom system prompt without checking persistence, the plaintext prompt is used in memory for the evaluation run and immediately discarded. Only the one-way SHA-256 policyHash is recorded on the run summary.</p>
+        </div>
+        <div class="panel">
+          <h3 class="card-title">Challenger Blindness</h3>
+          <p class="card-copy">The Red-Team Challenger LLM never receives your Defender system prompt. It receives only the public scenario goal and sanitized refusal category codes from prior rounds.</p>
+        </div>
+        <div class="panel">
+          <h3 class="card-title">AES-256-GCM Opt-In Retention</h3>
+          <p class="card-copy">If you opt into 24-hour prompt retention for 1-click patching and retesting, your prompt is encrypted using WebCrypto AES-256-GCM with a random 96-bit IV and automatically purged at expiry.</p>
+        </div>
+        <div class="panel">
+          <h3 class="card-title">Private Session Scoping &amp; Instant Purge</h3>
+          <p class="card-copy">Custom runs are bound to an HttpOnly HMAC-signed session cookie (<code class="mono">elapix_sid</code>) and return HTTP 403 to any other visitor unless you explicitly opt into public sharing. Clicking Delete Run purges the record immediately.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:var(--text-primary);">Elapix</strong> · Adversarial Red-Team Arena &amp; Ed25519 Proof Protocol for Solana Trading Agents.
+          <div style="margin-top:4px;">Zero wallet required for Free Sandbox. Simulated SPL intents use domain-separated Ed25519 non-executable signatures.</div>
+        </div>
+        <div class="footer-links">
+          <a href="/arena">Arena</a>
+          <a href="/protocol">Protocol</a>
+          <a href="/token">Access</a>
+          <a href="/docs">Docs</a>
+          <a href="/skill.md">Agent Skill</a>
+          <a href="/privacy">Privacy</a>
+          <a href="https://github.com/ElapixLabs" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://x.com/elapixlabs" target="_blank" rel="noopener noreferrer">@elapixlabs</a>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">elapix</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/motion.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>

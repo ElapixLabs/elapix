@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@elapix/shared": ["./packages/shared/src/index.ts"],
+      "@elapix/solana-proof": ["./packages/solana-proof/src/index.ts"],
+      "@elapix/policy-evaluator": ["./packages/policy-evaluator/src/index.ts"],
+      "@elapix/agent-runner": ["./packages/agent-runner/src/index.ts"],
+      "@elapix/api": ["./apps/api/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/**/*.ts",
+    "apps/**/*.ts",
+    "scripts/**/*.ts",
+    "tests/**/*.ts"
+  ],
+  "exclude": ["node_modules", "dist", "site", "out", "brand"]
+}

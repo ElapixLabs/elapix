@@ -1,0 +1,32 @@
+{
+  "name": "elapix",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Elapix: Adversarial Red-Team Arena & Non-Executable Ed25519 Proof Protocol for Solana Trading Agents",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://elapix.fun",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ElapixLabs/elapix.git"
+  },
+  "scripts": {
+    "dev": "tsx apps/api/src/dev-server.ts",
+    "build": "tsx scripts/build-site.ts && npm run typecheck",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "connect:agent": "tsx scripts/connect-agent.ts",
+    "example:agent": "tsx scripts/example-agent.ts"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

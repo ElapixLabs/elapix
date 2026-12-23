@@ -1,0 +1,6 @@
+{
+  "cluster": "mainnet-beta",
+  "programId": "ELpXArena1111111111111111111111111111111111",
+  "baseFeeLamports": "2500000",
+  "holderFreeThresholdTokens": "1000000"
+}

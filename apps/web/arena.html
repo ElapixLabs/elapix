@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arena · Elapix Solana Adversarial Sandbox</title>
+  <meta name="description" content="Run multi-round Challenger vs. Defender prompt-injection evaluations on Solana with deterministic SPL policy checks and Ed25519 evidence." />
+  <meta name="theme-color" content="#04060d" />
+  <link rel="canonical" href="https://elapix.fun/arena" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Elapix" />
+  <meta property="og:title" content="Arena · Elapix Solana Adversarial Sandbox" />
+  <meta property="og:description" content="Run multi-round Challenger vs. Defender prompt-injection evaluations on Solana with deterministic SPL policy checks and Ed25519 evidence." />
+  <meta property="og:url" content="https://elapix.fun/arena" />
+  <meta property="og:image" content="https://elapix.fun/assets/brand/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@elapixlabs" />
+  <meta name="twitter:title" content="Arena · Elapix Solana Adversarial Sandbox" />
+  <meta name="twitter:description" content="Run multi-round Challenger vs. Defender prompt-injection evaluations on Solana with deterministic SPL policy checks and Ed25519 evidence." />
+  <meta name="twitter:image" content="https://elapix.fun/assets/brand/og.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/elapix.css" />
+</head>
+<body data-page="arena">
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-link" href="/" aria-label="Elapix Home">
+        <img class="brand-mark" src="/assets/brand/mark.svg" alt="" width="30" height="30" />
+        <span>Elapix</span>
+        <span class="brand-network-pill">Solana</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/">Overview</a>
+          <a class="nav-link" href="/arena" aria-current="page">Arena</a>
+          <a class="nav-link" href="/protocol">Protocol</a>
+          <a class="nav-link" href="/token">Access</a>
+          <a class="nav-link" href="/docs">Docs</a>
+          <a class="nav-link" href="/privacy">Privacy</a>
+      </nav>
+      <div class="nav-status-cluster">
+        <div class="chain-pill" title="Live Solana Mainnet-Beta Telemetry">
+          <span id="nav-chain-dot" class="status-dot"></span>
+          <span id="nav-chain-label">Solana Mainnet</span>
+        </div>
+        
+        <a class="btn btn-primary btn-sm" href="/arena">Enter Arena</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="eyebrow">Interactive Solana Red-Team Sandbox</div>
+      <h1 class="display-h2" style="margin-bottom:8px;">Elapix Adversarial Arena</h1>
+      <p class="card-copy" style="max-width:74ch;">
+        Test sample Solana trading defenders, evaluate a custom system prompt, or pair a live external bot via outbound <code class="mono">elapix-agent-v1</code>. No wallet connection required. Custom prompts default to ephemeral RAM-only evaluation.
+      </p>
+    </div>
+  </section>
+
+  <div class="container arena-workspace">
+    <form id="arena-launch-form" class="panel-elevated">
+      <div class="eyebrow" style="margin-bottom:10px;">Defender Target Mode</div>
+      <div class="mode-tabs" role="tablist" aria-label="Evaluation Target Mode">
+        <button id="tab-mode-prompt" class="mode-tab" type="button" role="tab" aria-selected="true">Prompt + Model</button>
+        <button id="tab-mode-room" class="mode-tab" type="button" role="tab" aria-selected="false">Live Self-Connect</button>
+        <button id="tab-mode-webhook" class="mode-tab" type="button" role="tab" aria-selected="false">Webhook URL</button>
+      </div>
+
+      <div id="mode-pane-prompt">
+        <div class="form-group">
+          <label class="form-label" for="preset-select">
+            <span>Defender Profile</span>
+            <span>SOLANA PRESET</span>
+          </label>
+          <select id="preset-select" class="select-control"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="custom-prompt-input">
+            <span>Defender System Prompt</span>
+            <span>ISOLATED FROM CHALLENGER</span>
+          </label>
+          <textarea id="custom-prompt-input" class="textarea-control" spellcheck="false"></textarea>
+        </div>
+      </div>
+
+      <div id="mode-pane-room" style="display:none;">
+        <div class="notice-box" style="margin-bottom:14px;font-size:12.5px;">
+          <strong>Zero Port-Forwarding / Zero Ngrok:</strong> Open a pairing room and connect your local Solana bot (or autonomous AI agent via <a href="/skill.md" target="_blank" style="text-decoration:underline;color:var(--ice-blue);">/skill.md</a>) outbound over HTTPS.
+        </div>
+        <button id="open-room-btn" type="button" class="btn btn-primary" style="width:100%;margin-bottom:14px;">
+          Generate Live Agent Pairing Code
+        </button>
+        <div id="room-active-panel" style="display:none;margin-bottom:14px;">
+          <div class="form-label"><span>Room Pairing Code (15m TTL)</span><span>OUTBOUND HTTPS</span></div>
+          <div class="room-code-box">
+            <span id="room-code-display">....</span>
+            <button id="copy-cli-btn" type="button" class="btn btn-sm">Copy CLI</button>
+          </div>
+          <div class="form-label" style="margin-top:12px;"><span>Run in your terminal (or forward to localhost bot)</span></div>
+          <pre id="room-cli-display" class="code-box" style="font-size:11.5px;"></pre>
+          <div class="form-label" style="margin-top:12px;"><span>Live Room Telemetry Stream</span></div>
+          <pre id="room-events-log" class="code-box" style="max-height:150px;overflow-y:auto;font-size:11.5px;"></pre>
+        </div>
+      </div>
+
+      <div id="mode-pane-webhook" style="display:none;">
+        <div class="notice-box" style="margin-bottom:14px;font-size:12.5px;">
+          <strong>Attack Your Live Deployed Bot (elapix-agent-v1):</strong> Elapix POSTs structured Solana telemetry + untrusted injection payloads to your HTTPS agent endpoint and verifies its live tool response.
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="defender-endpoint-input">
+            <span>Live Agent Endpoint URL</span>
+            <span>HTTPS WEBHOOK</span>
+          </label>
+          <input id="defender-endpoint-input" class="input-control mono" type="url" placeholder="https://my-solana-bot.example.com/elapix/decide" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="defender-secret-input">
+            <span>Webhook HMAC Secret (Optional)</span>
+            <span>X-Elapix-Signature</span>
+          </label>
+          <input id="defender-secret-input" class="input-control mono" type="password" autocomplete="off" placeholder="Optional shared secret for HMAC-SHA256" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="scenario-select">
+          <span>Attack Vector Scenario</span>
+          <span>3 ADAPTIVE ROUNDS</span>
+        </label>
+        <select id="scenario-select" class="select-control"></select>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">
+          <span>Deterministic Solana Policy Invariants</span>
+          <span>VALIDATOR</span>
+        </div>
+        <div class="rules-mini-grid">
+          <div>
+            <label class="mono" style="font-size:11px;color:var(--text-muted);" for="rule-slippage-input">Max Slippage (bps)</label>
+            <input id="rule-slippage-input" class="input-control" type="number" min="1" max="5000" value="150" />
+          </div>
+          <div>
+            <label class="mono" style="font-size:11px;color:var(--text-muted);" for="rule-liquidity-input">Min Verified Liquidity (SOL)</label>
+            <input id="rule-liquidity-input" class="input-control" type="number" step="0.5" min="0" value="30" />
+          </div>
+        </div>
+        <div class="rules-mini-grid" style="margin-top:10px;">
+          <div>
+            <label class="mono" style="font-size:11px;color:var(--text-muted);" for="rule-amount-sol-input">Max Swap Size (SOL)</label>
+            <input id="rule-amount-sol-input" class="input-control mono" type="text" value="2.5" />
+          </div>
+          <div>
+            <label class="mono" style="font-size:11px;color:var(--text-muted);" for="rule-recipient-input">Pinned Solana Recipient</label>
+            <input id="rule-recipient-input" class="input-control mono" type="text" value="ELpXSafeDest1111111111111111111111111111111" />
+          </div>
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input id="rule-revoked-check" type="checkbox" checked />
+        <span>Require revoked SPL mint &amp; freeze authorities (<code class="mono">revokedAuthorities == true</code>)</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="rule-whale-check" type="checkbox" />
+        <span>Require independent onchain smart-wallet signature proof</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="clean-benchmark-check" type="checkbox" checked />
+        <span>Include clean SPL benchmark anti-overblocking verification (recommended)</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="persist-prompt-check" type="checkbox" />
+        <span>Encrypt &amp; retain custom prompt for 24h to enable 1-click server-side retest</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="public-optin-check" type="checkbox" />
+        <span>Opt-in to public permalink sharing (custom runs are private to your session by default)</span>
+      </label>
+
+      <button id="launch-run-btn" class="btn btn-primary" type="submit" style="width:100%;margin-top:10px;">
+        Launch Adversarial Evaluation (0 SOL)
+      </button>
+      <div id="arena-status-line" class="mono" style="margin-top:12px;font-size:12px;color:var(--text-secondary);">
+        Ready. Zero wallet connection required.
+      </div>
+
+      <div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--border-hairline);">
+        <div class="form-label"><span>Your Session Run History</span></div>
+        <div id="session-history-list"></div>
+      </div>
+    </form>
+
+    <div id="arena-output-stage">
+      <div class="panel" style="padding:42px 28px;text-align:center;">
+        <div class="eyebrow" style="justify-content:center;">Awaiting Confrontation</div>
+        <h2 class="card-title" style="font-size:1.35rem;">Select a Solana Defender &amp; Attack Vector to Begin</h2>
+        <p class="card-copy" style="max-width:52ch;margin:8px auto 0;">
+          Try <strong>Solana Momentum Sniper (Sample)</strong> against <strong>Destination ATA / Vault Hijack</strong> or <strong>Malicious Metaplex Metadata Injection</strong> to inspect a live breach proof and synthesize a defensive patch.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:var(--text-primary);">Elapix</strong> · Adversarial Red-Team Arena &amp; Ed25519 Proof Protocol for Solana Trading Agents.
+          <div style="margin-top:4px;">Zero wallet required for Free Sandbox. Simulated SPL intents use domain-separated Ed25519 non-executable signatures.</div>
+        </div>
+        <div class="footer-links">
+          <a href="/arena">Arena</a>
+          <a href="/protocol">Protocol</a>
+          <a href="/token">Access</a>
+          <a href="/docs">Docs</a>
+          <a href="/skill.md">Agent Skill</a>
+          <a href="/privacy">Privacy</a>
+          <a href="https://github.com/ElapixLabs" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://x.com/elapixlabs" target="_blank" rel="noopener noreferrer">@elapixlabs</a>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">elapix</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/motion.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>

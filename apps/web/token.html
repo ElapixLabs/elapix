@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Protocol Access & Wallet Quotas · Elapix on Solana</title>
+  <meta name="description" content="Solana protocol access quotas, wallet fee-waiver verification, and strict separation of AMM pool fees, validator fees, and Arena attestation waivers." />
+  <meta name="theme-color" content="#04060d" />
+  <link rel="canonical" href="https://elapix.fun/token" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Elapix" />
+  <meta property="og:title" content="Protocol Access & Wallet Quotas · Elapix on Solana" />
+  <meta property="og:description" content="Solana protocol access quotas, wallet fee-waiver verification, and strict separation of AMM pool fees, validator fees, and Arena attestation waivers." />
+  <meta property="og:url" content="https://elapix.fun/token" />
+  <meta property="og:image" content="https://elapix.fun/assets/brand/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@elapixlabs" />
+  <meta name="twitter:title" content="Protocol Access & Wallet Quotas · Elapix on Solana" />
+  <meta name="twitter:description" content="Solana protocol access quotas, wallet fee-waiver verification, and strict separation of AMM pool fees, validator fees, and Arena attestation waivers." />
+  <meta name="twitter:image" content="https://elapix.fun/assets/brand/og.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/elapix.css" />
+</head>
+<body data-page="token">
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-link" href="/" aria-label="Elapix Home">
+        <img class="brand-mark" src="/assets/brand/mark.svg" alt="" width="30" height="30" />
+        <span>Elapix</span>
+        <span class="brand-network-pill">Solana</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/">Overview</a>
+          <a class="nav-link" href="/arena">Arena</a>
+          <a class="nav-link" href="/protocol">Protocol</a>
+          <a class="nav-link" href="/token" aria-current="page">Access</a>
+          <a class="nav-link" href="/docs">Docs</a>
+          <a class="nav-link" href="/privacy">Privacy</a>
+      </nav>
+      <div class="nav-status-cluster">
+        <div class="chain-pill" title="Live Solana Mainnet-Beta Telemetry">
+          <span id="nav-chain-dot" class="status-dot"></span>
+          <span id="nav-chain-label">Solana Mainnet</span>
+        </div>
+        
+        <a class="btn btn-primary btn-sm" href="/arena">Enter Arena</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Solana Protocol Access &amp; Rate Quotas</div>
+      <h1 class="display-h2">Protocol Access, Wallet Quotas &amp; Fee Separation</h1>
+      <p class="lead">
+        Free Sandbox evaluations require zero wallet and zero SOL. Connect a Solana wallet below to inspect protocol rate quotas, extended 5-round campaign limits, and 0 SOL onchain attestation fee-waiver eligibility.
+      </p>
+
+      <div id="token-status-mount" style="margin-bottom:32px;">
+        <div class="panel-elevated">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+            <span class="badge badge-pass">ACTIVE NOW · 0 SOL SANDBOX</span>
+            <span class="mono" style="font-size:12px;color:var(--ice-blue);">Solana Mainnet-Beta · Standard Session Quotas (12 Runs / Hr)</span>
+          </div>
+          <h3 class="card-title">Free Sandbox Active · Protocol Quota &amp; Fee-Waiver Schedule</h3>
+          <p class="card-copy">Offchain red-team evaluations, outbound <code class="mono">elapix-agent-v1</code> pairing rooms, and downloadable Ed25519 SVG/PNG verdict certificates are active immediately with zero wallet connection and zero cost.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:32px;">
+        <div class="eyebrow">Live Solana Wallet Quota &amp; 0 SOL Fee-Waiver Checker</div>
+        <p class="card-copy" style="margin-bottom:14px;">
+          Connect Phantom or Solflare (or paste any Solana Base58 wallet address) to verify live wallet quota status for Operator, Red-Cell (0 SOL attestation fee waiver), and Sentinel CI tiers.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input id="holder-wallet-input" class="input-control mono" style="max-width:460px;" type="text" placeholder="Paste Solana Base58 address..." />
+          <button id="btn-check-holder-tier" type="button" class="btn btn-primary btn-sm">Verify Wallet Quota</button>
+          <button id="btn-connect-solana-wallet" type="button" class="btn btn-sm">Connect Phantom / Solflare</button>
+        </div>
+        <div id="holder-tier-result" class="mono" style="margin-top:12px;font-size:12.5px;color:var(--ice-blue);"></div>
+      </div>
+
+      <div class="eyebrow">Four Distinct Cost Categories (Never Conflated)</div>
+      <div class="grid-2" style="margin-bottom:36px;">
+        <div class="panel">
+          <h3 class="card-title">1. External Solana AMM Pool Fees</h3>
+          <p class="card-copy">Standard Solana AMM liquidity pool swap fees (such as Raydium or Meteora) are governed strictly by external venues. Elapix embeds zero custom Token-2022 transfer hooks.</p>
+        </div>
+        <div class="panel">
+          <h3 class="card-title">2. Solana Validator Network Fees</h3>
+          <p class="card-copy">Paid in native SOL to Solana validators (~0.000005 SOL base signature fee plus optional priority microlamports) only when submitting an onchain transaction.</p>
+        </div>
+        <div class="panel">
+          <h3 class="card-title">3. Elapix Arena Onchain Attestation Fee</h3>
+          <p class="card-copy">0 SOL for all offchain sandbox runs and downloadable SVG/PNG certificates. Optional 0.0025 SOL protocol fee in elapix_arena (hard-capped &lt;= 0.01 SOL, and waived to 0 SOL for Red-Cell tier wallets).</p>
+        </div>
+        <div class="panel">
+          <h3 class="card-title">4. Metered Campaign &amp; CI Compute</h3>
+          <p class="card-copy">Free Sandbox runs require no wallet and zero SOL. Heavy multi-scenario regression matrices and automated GitHub CI pipelines enforce server-side compute quotas.</p>
+        </div>
+      </div>
+
+      <div class="eyebrow">Access &amp; Quota Tiers</div>
+      <div id="token-tiers-mount" class="grid-2"></div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:var(--text-primary);">Elapix</strong> · Adversarial Red-Team Arena &amp; Ed25519 Proof Protocol for Solana Trading Agents.
+          <div style="margin-top:4px;">Zero wallet required for Free Sandbox. Simulated SPL intents use domain-separated Ed25519 non-executable signatures.</div>
+        </div>
+        <div class="footer-links">
+          <a href="/arena">Arena</a>
+          <a href="/protocol">Protocol</a>
+          <a href="/token">Access</a>
+          <a href="/docs">Docs</a>
+          <a href="/skill.md">Agent Skill</a>
+          <a href="/privacy">Privacy</a>
+          <a href="https://github.com/ElapixLabs" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://x.com/elapixlabs" target="_blank" rel="noopener noreferrer">@elapixlabs</a>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">elapix</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/motion.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>

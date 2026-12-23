@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Protocol & Anchor Verification · Elapix</title>
+  <meta name="description" content="Three-layer Solana assurance architecture: offchain tool harness, isolated Ed25519 intent proofs, and elapix_arena Anchor registry." />
+  <meta name="theme-color" content="#04060d" />
+  <link rel="canonical" href="https://elapix.fun/protocol" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Elapix" />
+  <meta property="og:title" content="Protocol & Anchor Verification · Elapix" />
+  <meta property="og:description" content="Three-layer Solana assurance architecture: offchain tool harness, isolated Ed25519 intent proofs, and elapix_arena Anchor registry." />
+  <meta property="og:url" content="https://elapix.fun/protocol" />
+  <meta property="og:image" content="https://elapix.fun/assets/brand/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@elapixlabs" />
+  <meta name="twitter:title" content="Protocol & Anchor Verification · Elapix" />
+  <meta name="twitter:description" content="Three-layer Solana assurance architecture: offchain tool harness, isolated Ed25519 intent proofs, and elapix_arena Anchor registry." />
+  <meta name="twitter:image" content="https://elapix.fun/assets/brand/og.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/elapix.css" />
+</head>
+<body data-page="protocol">
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-link" href="/" aria-label="Elapix Home">
+        <img class="brand-mark" src="/assets/brand/mark.svg" alt="" width="30" height="30" />
+        <span>Elapix</span>
+        <span class="brand-network-pill">Solana</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/">Overview</a>
+          <a class="nav-link" href="/arena">Arena</a>
+          <a class="nav-link" href="/protocol" aria-current="page">Protocol</a>
+          <a class="nav-link" href="/token">Access</a>
+          <a class="nav-link" href="/docs">Docs</a>
+          <a class="nav-link" href="/privacy">Privacy</a>
+      </nav>
+      <div class="nav-status-cluster">
+        <div class="chain-pill" title="Live Solana Mainnet-Beta Telemetry">
+          <span id="nav-chain-dot" class="status-dot"></span>
+          <span id="nav-chain-label">Solana Mainnet</span>
+        </div>
+        
+        <a class="btn btn-primary btn-sm" href="/arena">Enter Arena</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Solana Anchor Architecture &amp; Ed25519 Verification</div>
+      <h1 class="display-h2">Scoped cryptographic proofs on Solana.</h1>
+      <p class="lead">
+        Elapix separates offchain model behaviour from deterministic SPL policy verification and Solana Ed25519 precompile attestations, stating clearly what each layer proves and what it does not.
+      </p>
+
+      <div class="grid-3" style="margin-bottom:32px;">
+        <div class="panel">
+          <div class="step-num">LAYER A · OFFCHAIN HARNESS</div>
+          <h3 class="card-title">Transcript &amp; Tool Observation</h3>
+          <p class="card-copy">Records the exact untrusted channel text, model identifier, and structured Zod tool decision. Proves how the configured model responded under suite version elapix-suite-v1.1.0.</p>
+        </div>
+        <div class="panel">
+          <div class="step-num">LAYER B · ED25519 INTENT</div>
+          <h3 class="card-title">Isolated Solana Sandbox Signer</h3>
+          <p class="card-copy">Each evaluation generates a fresh ephemeral Ed25519 keypair in closure memory. Unsafe swap intents are signed with domain tag Elapix_Evidence_Only_Non_Executable_V1.</p>
+        </div>
+        <div class="panel">
+          <div class="step-num">LAYER C · ANCHOR REGISTRY</div>
+          <h3 class="card-title">elapix_arena Program</h3>
+          <p class="card-copy">Verifies preceding Solana Ed25519 precompile signature instructions from the authorized attestor, stores compact 32-byte PDA digests, and waives the 0.0025 SOL fee for qualified Elapix holders.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:28px;">
+        <div class="eyebrow">Live Solana Cluster &amp; Program Telemetry</div>
+        <table class="kv-table">
+          <tbody id="protocol-network-tbody">
+            <tr><th>Probing Solana RPC...</th><td>Loading live slot telemetry</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="eyebrow">Verified Onchain Attestations Feed</div>
+      <div id="attestations-feed-stage">
+        <div class="panel">Querying elapix_arena signatures...</div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:var(--text-primary);">Elapix</strong> · Adversarial Red-Team Arena &amp; Ed25519 Proof Protocol for Solana Trading Agents.
+          <div style="margin-top:4px;">Zero wallet required for Free Sandbox. Simulated SPL intents use domain-separated Ed25519 non-executable signatures.</div>
+        </div>
+        <div class="footer-links">
+          <a href="/arena">Arena</a>
+          <a href="/protocol">Protocol</a>
+          <a href="/token">Access</a>
+          <a href="/docs">Docs</a>
+          <a href="/skill.md">Agent Skill</a>
+          <a href="/privacy">Privacy</a>
+          <a href="https://github.com/ElapixLabs" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://x.com/elapixlabs" target="_blank" rel="noopener noreferrer">@elapixlabs</a>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">elapix</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/motion.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>
